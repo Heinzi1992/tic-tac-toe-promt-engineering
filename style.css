@@ -1,0 +1,196 @@
+/* Main page background, font, and text color */
+body {
+  background-color: #323232;
+  font-family: "Open Sans", sans-serif;
+  color: white;
+  margin: 0;
+}
+
+/* Main heading styling */
+h1 {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: 48px;
+}
+
+/* Player info bar styling */
+.player-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  font-size: 28px;
+  font-weight: bold;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* SVG icon size for player indicator */
+#player svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+/* Wrapper for centering the game vertically and horizontally */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 100px);
+}
+
+/* Content area above the board */
+#content {
+  margin-top: 20px;
+}
+
+/* Table layout for the Tic-Tac-Toe board */
+table {
+  border-collapse: collapse;
+}
+
+/* Table cell styling for each field */
+td {
+  width: 100px;
+  height: 100px;
+  border: 5px solid white;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 64px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Hover effect for table cells */
+td:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Remove top border from first row */
+tr:first-child td {
+  border-top: none;
+}
+
+/* Remove bottom border from last row */
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Remove left border from first cell in each row */
+td:first-child {
+  border-left: none;
+}
+
+/* Remove right border from last cell in each row */
+td:last-child {
+  border-right: none;
+}
+
+/* Container for the board and win line overlay */
+#game-board {
+  position: relative;
+  display: inline-block;
+}
+
+/* SVG overlay for drawing the win line */
+#win-line-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Styling for the animated win line */
+.win-line {
+  stroke: rgba(255, 255, 255, 1);
+  stroke-width: 10px;
+  stroke-linecap: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1s ease-in-out forwards;
+}
+
+/* Animation for drawing the win line */
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Center SVGs inside table cells */
+td svg {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Animated circle (O) styling */
+.circle-animation {
+  fill: transparent;
+  stroke: #00b0ef;
+  stroke-width: 5px;
+  stroke-dasharray: 188.5;
+  stroke-dashoffset: 188.5;
+  animation: drawCircle 0.5s ease-in-out forwards;
+}
+
+/* Animation for drawing the circle (O) */
+@keyframes drawCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Animated cross (X) styling */
+.cross-line {
+  fill: transparent;
+  stroke: #ffc000;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: drawCross 0.3s ease-in-out forwards;
+}
+
+/* Animation delay for the second cross line */
+.cross-line.second {
+  animation-delay: 0.2s;
+}
+
+/* Animation for drawing the cross (X) */
+@keyframes drawCross {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Restart button styling */
+#restart-btn {
+  margin-top: 60px;
+  padding: 10px 25px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #323232;
+  background-color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+/* Hover effect for restart button */
+#restart-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Click effect for restart button */
+#restart-btn:active {
+  transform: scale(0.95);
+}
